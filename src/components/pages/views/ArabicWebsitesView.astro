@@ -15,7 +15,7 @@ import Bilingual from '@/components/home/Bilingual.astro';
 import ServiceAudience, { type ServiceAudienceCopy } from '@/components/services/ServiceAudience.astro';
 import DataTable from '@/components/services/DataTable.astro';
 import ServiceCta from '@/components/services/ServiceCta.astro';
-import { createFAQSchema } from '@/lib/schema';
+import { createFAQSchema, createServiceSchema } from '@/lib/schema';
 import { t, tData, defaultLocale, localizedPath, getLocaleDirection } from '@/i18n';
 import { bookingLinkAttrs } from '@/lib/booking';
 
@@ -51,12 +51,22 @@ const breadcrumbs = [
 <PageLayout
   title={t('pages.serviceArabic.meta.title', locale)}
   description={t('pages.serviceArabic.meta.description', locale)}
-  extraSchemas={[createFAQSchema(page.faq.items)]}
+  extraSchemas={[
+    createFAQSchema(page.faq.items),
+    createServiceSchema({
+      name: t('ds.footer.arabicWebsites', locale),
+      description: t('pages.serviceArabic.meta.description', locale),
+      path: localizedPath('/services/arabic-websites', locale),
+      serviceType: 'Arabic and right-to-left (RTL) website design',
+      price: 300,
+      inLanguage: locale,
+    }),
+  ]}
   flush
 >
   <Hero>
     <Badge slot="badge" variant="brand">{page.hero.badge}</Badge>
-    <h1 slot="title"><span>{page.hero.titleLead}</span><br /><span class="text-brand-500">{page.hero.titleHighlight}</span></h1>
+    <h1 slot="title"><span>{page.hero.titleLead}</span>{' '}<br /><span class="text-brand-500">{page.hero.titleHighlight}</span></h1>
     <p slot="description">{page.hero.description}</p>
     <Fragment slot="actions">
       <a class="ds-btn" {...bookingLinkAttrs(contactUrl)}>{page.cta.primary}<span aria-hidden="true">{arrow}</span></a>

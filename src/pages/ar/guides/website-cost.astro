@@ -20,7 +20,7 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import DataTable from '@/components/services/DataTable.astro';
 import FaqList from '@/components/services/FaqList.astro';
-import { createBlogPostSchema, createFAQSchema } from '@/lib/schema';
+import { createBlogPostSchema, createFAQSchema, founderAuthor } from '@/lib/schema';
 import { tData } from '@/i18n';
 import { bookingLinkAttrs } from '@/lib/booking';
 import siteConfig from '@/config/site.config';
@@ -85,7 +85,7 @@ const articleSchema = createBlogPostSchema({
   url: new URL(PATH, siteConfig.url).toString(),
   image: new URL(siteConfig.ogImage, siteConfig.url).toString(),
   datePublished: PUBLISHED,
-  author: { type: 'Organization', name: siteConfig.name, url: new URL('/ar/about/', siteConfig.url).toString() },
+  author: founderAuthor('ar'),
 });
 ---
 <PageLayout
@@ -110,7 +110,7 @@ const articleSchema = createBlogPostSchema({
 
     <header class="mb-10">
       <h1 class="font-display text-4xl md:text-5xl font-bold text-foreground text-balance mb-4 leading-tight">كم تكلفة تصميم موقع إلكتروني في السعودية؟</h1>
-      <p class="text-sm text-foreground-muted">بقلم PickMySaaS. راجعنا الأسعار بتاريخ {PRICES_CHECKED}.</p>
+      <p class="text-sm text-foreground-muted">بقلم <a href="/ar/about/" rel="author" class="underline underline-offset-2">{siteConfig.founder.name}</a>. راجعنا الأسعار بتاريخ {PRICES_CHECKED}.</p>
     </header>
 
     <Card variant="elevated" padding="lg" class="mb-10">

@@ -17,6 +17,17 @@ export interface SiteConfig {
   url: string;
   ogImage: string;
   author: string;
+  /**
+   * The founder, named as author of the guides and blog posts and described
+   * by Person markup (owner, 11 Dec 2026, reversing the 19 Nov decision to
+   * keep the name off the site). `sameAs` lists the founder's public
+   * profiles; add one only once it loads logged out.
+   */
+  founder: {
+    name: string;
+    jobTitle: string;
+    sameAs: string[];
+  };
   email: string;
   phone?: string;
   /** WhatsApp number in international format, digits only (e.g. 971501234567). Adds a "Chat on WhatsApp" button. */
@@ -185,6 +196,14 @@ const siteConfig: SiteConfig = {
   // (PNG or JPEG): social platforms don't render SVG share images.
   ogImage: '/og/default.png',
   author: 'PickMySaaS',
+  founder: {
+    name: 'Asfand Yar Khan',
+    jobTitle: 'Founder',
+    sameAs: [
+      // 'https://www.linkedin.com/in/<founder-profile>/',
+      // 'https://clutch.co/...' (if Clutch lists the founder by name)
+    ],
+  },
   email: 'info@pickmysaas.com',
   // No address on purpose: PickMySaaS works worldwide. Setting one adds a
   // location card to the contact page and a postal address to the

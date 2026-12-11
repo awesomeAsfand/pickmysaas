@@ -18,11 +18,11 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import DataTable from '@/components/services/DataTable.astro';
 import FaqList from '@/components/services/FaqList.astro';
-import { createBlogPostSchema, createFAQSchema } from '@/lib/schema';
+import { createBlogPostSchema, createFAQSchema, founderAuthor } from '@/lib/schema';
 import { bookingLinkAttrs } from '@/lib/booking';
 import siteConfig from '@/config/site.config';
 
-const TITLE = 'How Much Does a Website Cost in the UAE in 2026?';
+const TITLE = 'Website Cost in Dubai & the UAE: 2026 Prices';
 const DESCRIPTION =
   'Published prices from UAE agencies compared, from AED 999 to AED 275,000+. See what drives the cost, what you pay every year, and how to compare quotes.';
 const PATH = '/guides/website-cost-uae/';
@@ -75,7 +75,7 @@ const articleSchema = createBlogPostSchema({
   url: new URL(PATH, siteConfig.url).toString(),
   image: new URL(siteConfig.ogImage, siteConfig.url).toString(),
   datePublished: PUBLISHED,
-  author: { type: 'Organization', name: siteConfig.name, url: new URL('/about/', siteConfig.url).toString() },
+  author: founderAuthor('en'),
 });
 ---
 <PageLayout
@@ -100,10 +100,10 @@ const articleSchema = createBlogPostSchema({
 
     <header class="mb-10">
       <h1 class="font-display text-4xl md:text-5xl font-bold text-foreground text-balance mb-4">
-        How much does a website cost in the UAE?
+        How much does a website cost in Dubai and the UAE?
       </h1>
       <p class="text-sm text-foreground-muted">
-        By PickMySaaS. Prices checked on {PRICES_CHECKED}.
+        By <a href="/about/" rel="author" class="underline underline-offset-2">{siteConfig.founder.name}</a>. Prices checked on {PRICES_CHECKED}.
       </p>
     </header>
 

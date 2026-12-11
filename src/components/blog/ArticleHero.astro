@@ -13,6 +13,8 @@ interface Props {
   publishedAt: Date;
   updatedAt?: Date;
   author?: string;
+  /** Where the author's name links to (the About page for the founder). */
+  authorHref?: string;
   tags?: string[];
   image?: ImageMetadata;
   imageAlt?: string;
@@ -27,6 +29,7 @@ const {
   publishedAt,
   updatedAt,
   author = 'Team',
+  authorHref,
   tags = [],
   image,
   imageAlt,
@@ -65,7 +68,9 @@ const readingTime = getReadingTime(body ?? description);
       <!-- Author -->
       <div class="flex items-center gap-3">
         <Logo size="sm" letter={author.charAt(0).toUpperCase()} />
-        <p class="font-semibold text-foreground">{author}</p>
+        <p class="font-semibold text-foreground">
+          {authorHref ? <a href={authorHref} rel="author" class="hover:underline underline-offset-2">{author}</a> : author}
+        </p>
       </div>
 
       <div class="h-8 w-px bg-border hidden md:block"></div>

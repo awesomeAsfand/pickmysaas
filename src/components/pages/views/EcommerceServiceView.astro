@@ -26,7 +26,7 @@ import SectionHeading from '@/components/services/SectionHeading.astro';
 import DataTable from '@/components/services/DataTable.astro';
 import FaqList from '@/components/services/FaqList.astro';
 import ServiceCta from '@/components/services/ServiceCta.astro';
-import { createFAQSchema } from '@/lib/schema';
+import { createFAQSchema, createServiceSchema } from '@/lib/schema';
 import { homeImage } from '@/lib/home-media';
 import { t, tData, defaultLocale, localizedPath } from '@/i18n';
 import { bookingLinkAttrs } from '@/lib/booking';
@@ -111,6 +111,16 @@ const breadcrumbs = [
   footerBackground="secondary"
 >
   <JsonLd schema={createFAQSchema(page.faq.items)} />
+  <JsonLd
+    schema={createServiceSchema({
+      name: t('ds.footer.ecommerce', locale),
+      description: t('pages.serviceEcommerce.meta.description', locale),
+      path: localizedPath('/services/ecommerce', locale),
+      serviceType: 'Ecommerce website development',
+      minPrice: 700,
+      inLanguage: locale,
+    })}
+  />
 
   <Hero layout="centered" size="sm" class="isolate" showHeroHalo>
     <Badge slot="badge" variant="brand" pill>

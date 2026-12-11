@@ -101,7 +101,7 @@ const configJson = JSON.stringify(consentConfig);
     </div>
 
     <!-- Settings Panel via Dialog -->
-    <Dialog id="consent-settings" title={ui.settingsHeading} size="md">
+    <Dialog id="consent-settings" title={ui.settingsHeading} size="md" titleTag="p">
       <div class="consent-settings-body">
         {Object.entries(consentConfig.categories).map(([key, cat]) => (
           <div class="consent-category" data-category={key}>

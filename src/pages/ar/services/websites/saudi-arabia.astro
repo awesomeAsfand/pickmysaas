@@ -20,12 +20,12 @@ import JsonLd from '@/components/seo/JsonLd.astro';
 import DataTable from '@/components/services/DataTable.astro';
 import FaqList from '@/components/services/FaqList.astro';
 import ServiceCta from '@/components/services/ServiceCta.astro';
-import { createFAQSchema } from '@/lib/schema';
+import { createFAQSchema, createServiceSchema } from '@/lib/schema';
 import { tData } from '@/i18n';
 import { bookingLinkAttrs } from '@/lib/booking';
 
 const LOCALE = 'ar';
-const TITLE = 'شركة تصميم مواقع في الرياض وجدة | من 1,125 ريال';
+const TITLE = 'شركة تصميم مواقع في السعودية | الرياض وجدة من 1,125 ريال';
 const DESCRIPTION =
   'مواقع بالعربية والإنجليزية للشركات في السعودية بأسعار معلنة تبدأ من نحو 1,125 ريالًا، مع خيارات دفع تناسب السوق السعودي ونماذج تراعي نظام حماية البيانات.';
 const PATH = '/ar/services/websites/saudi-arabia/';
@@ -136,6 +136,17 @@ const faq = [
   languageAlternates={{ en: '/services/websites/', ar: PATH }}
 >
   <JsonLd schema={createFAQSchema(faq)} />
+  <JsonLd
+    schema={createServiceSchema({
+      name: 'تصميم مواقع للشركات في السعودية',
+      description: DESCRIPTION,
+      path: PATH,
+      serviceType: 'Website design and development',
+      minPrice: 300,
+      areaServed: ['Saudi Arabia'],
+      inLanguage: 'ar',
+    })}
+  />
 
   <!-- Opening: the direct answer, then prices -->
   <section class="border-b border-border bg-background">
