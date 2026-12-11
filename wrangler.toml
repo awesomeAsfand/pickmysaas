@@ -48,3 +48,12 @@ invocation_logs = true
 [[kv_namespaces]]
 binding = "SESSION"
 id = "519c2ac631374bf2b80be94af0603ed6"
+
+# Branch builds deploy with `wrangler preview`, which reads its bindings from
+# `previews`. The adapter adds SESSION there too, without an id, and the
+# preview deploy fails with "binding SESSION of type kv_namespace must have a
+# namespace_id specified" (11 Dec 2026). Previews share the production
+# namespace: the site keeps nothing in sessions.
+[[previews.kv_namespaces]]
+binding = "SESSION"
+id = "519c2ac631374bf2b80be94af0603ed6"

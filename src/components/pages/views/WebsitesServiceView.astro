@@ -21,7 +21,7 @@ import DataTable from '@/components/services/DataTable.astro';
 import FaqList from '@/components/services/FaqList.astro';
 import ServiceCta from '@/components/services/ServiceCta.astro';
 import { getVisibleProjects, getProjectUrl } from '@/lib/projects';
-import { createFAQSchema } from '@/lib/schema';
+import { createFAQSchema, createServiceSchema } from '@/lib/schema';
 import { t, tData, defaultLocale, localizedPath, swapLocaleInPath } from '@/i18n';
 import { bookingLinkAttrs } from '@/lib/booking';
 
@@ -92,6 +92,16 @@ const breadcrumbs = [
   footerBackground="secondary"
 >
   <JsonLd schema={createFAQSchema(page.faq.items)} />
+  <JsonLd
+    schema={createServiceSchema({
+      name: t('ds.footer.websites', locale),
+      description: t('pages.serviceWebsites.meta.description', locale),
+      path: localizedPath('/services/websites', locale),
+      serviceType: 'Website design and development',
+      minPrice: 300,
+      inLanguage: locale,
+    })}
+  />
 
   <Hero layout="centered" size="sm" class="isolate" showHeroHalo>
     <Badge slot="badge" variant="brand" pill>
@@ -126,13 +136,13 @@ const breadcrumbs = [
         ))}
         {locale === defaultLocale && (
           <p class="text-foreground-muted">
-            Still comparing prices? See <a href="/guides/website-cost-uae/" class="underline underline-offset-2">what a website costs in the UAE</a>. Based in Oman? See <a href="/services/websites/oman/" class="underline underline-offset-2">websites for Oman businesses</a>.
+            Still comparing prices? See <a href="/guides/website-cost-uae/" class="underline underline-offset-2">what a website costs in the UAE</a>. Based in Oman? See <a href="/services/websites/oman/" class="underline underline-offset-2">web design in Oman</a>. In Saudi Arabia? See <a href="/ar/services/websites/saudi-arabia/" hreflang="ar" class="underline underline-offset-2">website design for Saudi businesses</a> (in Arabic).
           </p>
         )}
         {/* The Saudi page and the pricing article exist in Arabic only. */}
         {locale === 'ar' && (
           <p class="text-foreground-muted">
-            ما زلت تقارن الأسعار؟ اقرأ <a href="/ar/guides/website-cost/" class="underline underline-offset-2">كم تكلفة تصميم موقع في السعودية</a>. نشاطك في السعودية؟ اطّلع على <a href="/ar/services/websites/saudi-arabia/" class="underline underline-offset-2">تصميم المواقع للشركات في السعودية</a>.
+            ما زلت تقارن الأسعار؟ اقرأ <a href="/ar/guides/website-cost/" class="underline underline-offset-2">كم تكلفة تصميم موقع في السعودية</a>. نشاطك في السعودية؟ اطّلع على <a href="/ar/services/websites/saudi-arabia/" class="underline underline-offset-2">شركة تصميم مواقع في السعودية</a>.
           </p>
         )}
       </div>

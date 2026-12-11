@@ -18,11 +18,11 @@ import JsonLd from '@/components/seo/JsonLd.astro';
 import DataTable from '@/components/services/DataTable.astro';
 import FaqList from '@/components/services/FaqList.astro';
 import ServiceCta from '@/components/services/ServiceCta.astro';
-import { createFAQSchema } from '@/lib/schema';
+import { createFAQSchema, createServiceSchema } from '@/lib/schema';
 import { tData, defaultLocale } from '@/i18n';
 import { bookingLinkAttrs } from '@/lib/booking';
 
-const TITLE = 'Web Development Company for Oman, from OMR 115';
+const TITLE = 'Web Design & Development in Oman, from OMR 115';
 const DESCRIPTION =
   'Bilingual Arabic and English websites for businesses in Oman, at published prices from OMR 115, with card payments through a provider that works in Oman.';
 const PATH = '/services/websites/oman/';
@@ -178,6 +178,17 @@ const checklist = [
   languageAlternates={{ en: PATH, ar: '/ar/services/websites/' }}
 >
   <JsonLd schema={createFAQSchema(faq)} />
+  <JsonLd
+    schema={createServiceSchema({
+      name: 'Website design and development in Oman',
+      description: DESCRIPTION,
+      path: PATH,
+      serviceType: 'Website design and development',
+      minPrice: 300,
+      areaServed: ['Oman'],
+      inLanguage: 'en',
+    })}
+  />
 
   <!-- Opening: the direct answer, then prices -->
   <section class="border-b border-border bg-background">

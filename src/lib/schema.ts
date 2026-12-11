@@ -6,6 +6,8 @@ import type {
   Article,
   BreadcrumbList,
   FAQPage,
+  Person,
+  Service,
   WithContext,
 } from 'schema-dts';
 import siteConfig from '@/config/site.config';
@@ -23,8 +25,40 @@ export function createWebsiteSchema(): WithContext<WebSite> {
   };
 }
 
-// No Person schema: the owner asked (19 Nov 2026) that the founder's name
-// not appear on the site, and a Person needs a name.
+/** The founder's node id: the About page, which names him. */
+function founderId(): string {
+  return `${siteConfig.url}/about/#founder`;
+}
+
+/**
+ * Person schema for the founder (owner, 11 Dec 2026): named, checkable
+ * authorship for the guides and posts, and the person behind the studio.
+ * Rendered in full on the About page; elsewhere `founderAuthor()` refers to it.
+ */
+export function createPersonSchema(): WithContext<Person> {
+  const { name, jobTitle, sameAs } = siteConfig.founder;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': founderId(),
+    name,
+    jobTitle,
+    url: `${siteConfig.url}/about/`,
+    worksFor: { '@type': 'Organization', '@id': businessId(), name: siteConfig.name, url: siteConfig.url },
+    knowsLanguage: ['en', 'ar'],
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+}
+
+/** The founder as a guide's or post's `author`, for `createBlogPostSchema`. */
+export function founderAuthor(locale: string = 'en'): { type: 'Person'; name: string; url: string; id: string } {
+  return {
+    type: 'Person',
+    name: siteConfig.founder.name,
+    url: `${siteConfig.url}${locale === 'ar' ? '/ar' : ''}/about/`,
+    id: founderId(),
+  };
+}
 
 /**
  * Create ProfessionalService schema for local SEO
@@ -33,6 +67,7 @@ export function createProfessionalServiceSchema(): WithContext<LocalBusiness> {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService' as 'LocalBusiness',
+    '@id': businessId(),
     name: siteConfig.name,
     url: siteConfig.url,
     email: siteConfig.email,
@@ -64,6 +99,7 @@ export function createProfessionalServiceSchema(): WithContext<LocalBusiness> {
     description: siteConfig.description,
     logo: `${siteConfig.url}/apple-touch-icon.png`,
     knowsLanguage: ['en', 'ar'],
+    founder: { '@type': 'Person', '@id': founderId(), name: siteConfig.founder.name },
     knowsAbout: [
       'Website design',
       'Ecommerce website development',
@@ -102,6 +138,62 @@ export function createProfessionalServiceSchema(): WithContext<LocalBusiness> {
   };
 }
 
+/** The studio's node id, shared by the ProfessionalService and every Service's provider. */
+function businessId(): string {
+  return `${siteConfig.url}/#business`;
+}
+
+const GULF_COUNTRIES = ['United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Kuwait', 'Bahrain', 'Oman'];
+
+/**
+ * Service schema for one service page (SEO review, Dec 2026): what the page
+ * sells, its starting or fixed price in US dollars (the currency every price
+ * on the site is set in), where it's offered, and the studio as provider.
+ */
+export function createServiceSchema(service: {
+  name: string;
+  description: string;
+  /** Path of the page, e.g. `/services/websites/`. */
+  path: string;
+  serviceType: string;
+  /** "From" price in USD. */
+  minPrice?: number;
+  /** Fixed price in USD. */
+  price?: number;
+  /** Countries served; defaults to the six Gulf countries. */
+  areaServed?: string[];
+  inLanguage?: string;
+}): WithContext<Service> {
+  const url = `${siteConfig.url}${service.path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: service.name,
+    description: service.description,
+    url,
+    serviceType: service.serviceType,
+    ...(service.inLanguage ? { inLanguage: service.inLanguage } : {}),
+    provider: {
+      '@type': 'ProfessionalService' as 'LocalBusiness',
+      '@id': businessId(),
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+    areaServed: (service.areaServed ?? GULF_COUNTRIES).map((name) => ({ '@type': 'Country' as const, name })),
+    offers: {
+      '@type': 'Offer',
+      url,
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'USD',
+        ...(service.minPrice !== undefined ? { minPrice: service.minPrice } : {}),
+        ...(service.price !== undefined ? { price: service.price } : {}),
+      },
+    },
+  };
+}
+
 /**
  * Create Organization schema
  */
@@ -137,7 +229,7 @@ export function createBlogPostSchema(post: {
   image: string;
   datePublished: Date;
   dateModified?: Date;
-  author: { type?: 'Person' | 'Organization'; name: string; url?: string };
+  author: { type?: 'Person' | 'Organization'; name: string; url?: string; id?: string };
 }): WithContext<BlogPosting> {
   return {
     '@context': 'https://schema.org',
@@ -150,6 +242,7 @@ export function createBlogPostSchema(post: {
     dateModified: post.dateModified?.toISOString() || post.datePublished.toISOString(),
     author: {
       '@type': post.author.type ?? 'Person',
+      ...(post.author.id ? { '@id': post.author.id } : {}),
       name: post.author.name,
       url: post.author.url,
     },

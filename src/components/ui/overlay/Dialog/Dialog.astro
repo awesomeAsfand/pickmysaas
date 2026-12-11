@@ -14,10 +14,15 @@ interface Props {
   title?: string;
   description?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
+  /**
+   * Element for the title. `p` for a dialog rendered on every page (the
+   * cookie settings), so its title stays out of each page's heading outline.
+   */
+  titleTag?: 'h2' | 'p';
   class?: string;
 }
 
-const { id, title, description, size = 'md', class: className } = Astro.props;
+const { id, title, description, size = 'md', titleTag: TitleTag = 'h2', class: className } = Astro.props;
 
 const sizes = {
   sm: 'max-w-sm',
@@ -74,12 +79,12 @@ const sizes = {
       {(title || description) && (
         <div class="p-6 pb-0">
           {title && (
-            <h2
+            <TitleTag
               id={`${id}-title`}
-              class="text-lg font-semibold text-foreground pr-8"
+              class="font-display text-lg font-semibold tracking-[var(--ls)] text-foreground pr-8"
             >
               {title}
-            </h2>
+            </TitleTag>
           )}
           {description && (
             <p

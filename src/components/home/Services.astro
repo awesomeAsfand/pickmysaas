@@ -76,6 +76,26 @@ const total = String(items.length).padStart(2, '0');
       })
     }
   </div>
+
+  <!-- Country pages (SEO review, Dec 2026): each exists in one language, so
+       the links are the same in both and say when the page is in the other. -->
+  <div class="svc-countries">
+    <h3 class="svc-countries__title">{k('countries.title')}</h3>
+    <ul class="svc-countries__list">
+      <li>
+        <a class="ds-link" href="/services/websites/oman/" hreflang={locale === 'en' ? undefined : 'en'}>
+          {k('countries.oman')}<span aria-hidden="true">{arrow}</span>
+        </a>
+        <span class="svc-countries__note">{k('countries.omanNote')}</span>
+      </li>
+      <li>
+        <a class="ds-link" href="/ar/services/websites/saudi-arabia/" hreflang={locale === 'ar' ? undefined : 'ar'}>
+          {k('countries.saudi')}<span aria-hidden="true">{arrow}</span>
+        </a>
+        <span class="svc-countries__note">{k('countries.saudiNote')}</span>
+      </li>
+    </ul>
+  </div>
 </section>
 
 <style>
@@ -135,6 +155,37 @@ const total = String(items.length).padStart(2, '0');
   .svc__time {
     font-size: var(--text-small);
     font-weight: 500;
+    opacity: 0.85;
+  }
+
+  .svc-countries {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px clamp(24px, 4vw, 64px);
+    margin-block-start: clamp(32px, 4vw, 56px);
+    padding-block-start: 24px;
+    border-block-start: 1px solid var(--line, currentColor);
+  }
+  .svc-countries__title {
+    margin: 0;
+    font-family: var(--fb);
+    font-size: var(--text-lead);
+    font-weight: 600;
+  }
+  .svc-countries__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .svc-countries__list li {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+  }
+  .svc-countries__note {
+    font-size: var(--text-small);
     opacity: 0.85;
   }
 

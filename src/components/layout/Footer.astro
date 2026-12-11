@@ -36,12 +36,21 @@ const profiles = siteConfig.socialLinks.flatMap((href) => {
   return name ? [{ href, name }] : [];
 });
 
-const columns = [
+/** `lang` marks a link to a page in the other language (sets hreflang). */
+type FooterLink = { label: string; href: string; lang?: string };
+
+const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: t('ds.footer.servicesTitle', locale),
     links: [
       { label: t('ds.footer.websites', locale), href: lp('/services/websites') },
       { label: t('ds.footer.ecommerce', locale), href: lp('/services/ecommerce') },
+      { label: t('ds.footer.arabicWebsites', locale), href: lp('/services/arabic-websites') },
+      // The country pages exist in one language each (Oman in English, Saudi
+      // Arabia in Arabic), so their links are the same on every page. The
+      // label says when the page is in the other language.
+      { label: t('ds.footer.oman', locale), href: '/services/websites/oman/', lang: 'en' },
+      { label: t('ds.footer.saudi', locale), href: '/ar/services/websites/saudi-arabia/', lang: 'ar' },
       { label: t('ds.footer.allServices', locale), href: lp('/services') },
     ],
   },
@@ -98,7 +107,9 @@ const columns = [
           <ul>
             {column.links.map((link) => (
               <li>
-                <a href={link.href}>{link.label}</a>
+                <a href={link.href} hreflang={link.lang && link.lang !== locale ? link.lang : undefined}>
+                  {link.label}
+                </a>
               </li>
             ))}
           </ul>

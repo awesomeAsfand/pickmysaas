@@ -310,7 +310,7 @@
         "badge": "The founder",
         "heading": "One person, first call to launch",
         "paragraphs": [
-          "PickMySaaS is run by its founder, who works directly with every client. The founder has five years of experience designing and building websites for clients around the world.",
+          "PickMySaaS is run by its founder, Asfand Yar Khan, who works directly with every client. He has five years of experience designing and building websites for clients around the world.",
           "PickMySaaS works remotely, by video call, WhatsApp and email. There is no office in the Gulf."
         ],
         "facts": [
@@ -542,14 +542,14 @@
     },
     "serviceWebsites": {
       "meta": {
-        "title": "Website Design for Gulf Businesses, from $300",
+        "title": "Website Design Company for the UAE & GCC, from $300",
         "description": "Website design and development in Arabic and English for businesses in the UAE, Saudi Arabia and the GCC. Fixed packages at $300, $500 and from $700."
       },
       "breadcrumb": "Website design",
       "hero": {
         "badge": "Website design",
         "titleLead": "Website design",
-        "titleHighlight": "for Gulf businesses",
+        "titleHighlight": "for the UAE and the Gulf",
         "description": "Bilingual websites in Arabic and English, at published fixed prices."
       },
       "audience": {
@@ -1254,7 +1254,7 @@
     },
     "serviceArabic": {
       "meta": {
-        "title": "Arabic & RTL Websites for Gulf Businesses",
+        "title": "Arabic Website Design (RTL) for Gulf Businesses",
         "description": "A true right-to-left Arabic version of your website for $300, fixed price, in 2–3 weeks. Layout and type made for Arabic readers, not a mirrored copy."
       },
       "breadcrumb": "Arabic & RTL",
@@ -1358,6 +1358,9 @@
       "guidesTitle": "Guides",
       "websites": "Website design",
       "ecommerce": "E-commerce stores",
+      "arabicWebsites": "Arabic & RTL websites",
+      "oman": "Website design in Oman",
+      "saudi": "Website design in Saudi Arabia (Arabic)",
       "allServices": "All services",
       "email": "Email",
       "whatsapp": "WhatsApp",
@@ -1593,7 +1596,7 @@
       "description": "Founder-led web design studio for Gulf businesses. Custom websites from $300 and online stores from $700, in Arabic and English, built on Django."
     },
     "hero": {
-      "m1": "Web design studio for Gulf businesses",
+      "m1": "Web design and online stores for Gulf businesses",
       "m2": "Arabic + English, built in",
       "m3": "Fixed prices, from $300",
       "l1": "Websites",
@@ -1686,6 +1689,13 @@
       "label": "Services",
       "title": "What we do",
       "details": "Details",
+      "countries": {
+        "title": "Website design in your country",
+        "oman": "Oman",
+        "omanNote": "Prices in Omani rials, payments that work in Oman, and Oman's data law.",
+        "saudi": "Saudi Arabia (in Arabic)",
+        "saudiNote": "Prices in Saudi riyals, local payment options and the Personal Data Protection Law."
+      },
       "items": [
         {
           "title": "Website design",

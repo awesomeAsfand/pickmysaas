@@ -11,7 +11,7 @@ import RelatedPosts from '@/components/blog/RelatedPosts.astro';
 import TableOfContents from '@/components/blog/TableOfContents.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import { createBlogPostSchema, createFAQSchema } from '@/lib/schema';
+import { createBlogPostSchema, createFAQSchema, founderAuthor } from '@/lib/schema';
 import { getBlogOgPath, getDefaultOgPath, isShareableImage } from '@/lib/og/svg';
 import { t, getLocaleFromPath, localizedPath, getLocales } from '@/i18n';
 import { BLOG_VISIBLE, getPostSlug, getBlogBaseUrl } from '@/lib/blog';
@@ -109,6 +109,14 @@ const breadcrumbs = [
 // Get full URL for sharing
 const fullUrl = new URL(Astro.url.pathname, Astro.site).toString();
 
+// Posts by the founder (owner, 11 Dec 2026) link his name to the About page
+// and carry Person markup. A post still credited to the studio by name
+// ("PickMySaaS") is credited to the founder too. Any other author is shown
+// as written.
+const byFounder = author === siteConfig.founder.name || author === siteConfig.name;
+const authorName = byFounder ? siteConfig.founder.name : author;
+const authorHref = byFounder ? localizedPath('/about', locale) : undefined;
+
 const blogPostingSchema = createBlogPostSchema({
   title,
   description,
@@ -116,12 +124,7 @@ const blogPostingSchema = createBlogPostSchema({
   image: new URL(ogImage, Astro.site).toString(),
   datePublished: publishedAt,
   dateModified: updatedAt,
-  // Posts by the studio (the owner's default) are credited to an Organization,
-  // not a Person called "PickMySaaS".
-  author:
-    author === siteConfig.name
-      ? { type: 'Organization', name: author, url: siteConfig.url }
-      : { name: author, url: siteConfig.url },
+  author: byFounder ? founderAuthor(locale) : { name: author, url: siteConfig.url },
 });
 
 // The FAQs show on the page too (Google only honours FAQ markup it can see).
@@ -154,7 +157,7 @@ const languageAlternates = Object.fromEntries(
   article={{
     publishedTime: publishedAt,
     modifiedTime: updatedAt,
-    authors: [author],
+    authors: [authorName],
     tags,
   }}
   extraSchemas={schemas}
@@ -169,7 +172,8 @@ const languageAlternates = Object.fromEntries(
     description={description}
     publishedAt={publishedAt}
     updatedAt={updatedAt}
-    author={author}
+    author={authorName}
+    authorHref={authorHref}
     tags={tags}
     image={image}
     imageAlt={imageAlt}

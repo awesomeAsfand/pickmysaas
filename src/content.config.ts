@@ -69,24 +69,6 @@ const pages = defineCollection({
   }),
 });
 
-// Authors collection
-const authors = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/authors' }),
-  schema: ({ image }) =>
-    z.object({
-      name: z.string(),
-      bio: z.string(),
-      avatar: image().optional(),
-      social: z
-        .object({
-          twitter: z.string().optional(),
-          github: z.string().optional(),
-          linkedin: z.string().optional(),
-        })
-        .optional(),
-    }),
-});
-
 // FAQs collection (for JSON-LD FAQ schema)
 const faqs = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/faqs' }),
@@ -211,7 +193,6 @@ const projects = defineCollection({
 export const collections = {
   blog,
   pages,
-  authors,
   faqs,
   projects,
 };
