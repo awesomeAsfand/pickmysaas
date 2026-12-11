@@ -1,7 +1,9 @@
 ---
 /**
- * "Selected work" (fix 1: v2 showed no proof). The two real clients, with
- * their real figures and screenshots, each linking to its case study.
+ * "Selected work" (fix 1: v2 showed no proof). The two real clients and our
+ * own product, World Time Tally (added 12 Dec 2026), with their real figures
+ * and screenshots, each linking to its case study. The order of `media`
+ * follows `home.work.items` in the locale files.
  */
 import { Image } from 'astro:assets';
 import SectionHead from '@/components/ds/SectionHead.astro';
@@ -10,6 +12,8 @@ import gnDesktop from '@/assets/home/work-gulfnurseries-desktop.webp';
 import gnMobile from '@/assets/home/work-gulfnurseries-mobile.webp';
 import attiaDesktop from '@/assets/home/work-healing-with-attia-desktop.webp';
 import attiaMobile from '@/assets/home/work-healing-with-attia-mobile.webp';
+import wttDesktop from '@/assets/home/work-worldtimetally-desktop.webp';
+import wttMobile from '@/assets/home/work-worldtimetally-mobile.webp';
 
 interface Props {
   locale: string;
@@ -35,6 +39,7 @@ const items = tData<Item[]>('home.work.items', locale)!;
 const media = [
   { desktop: gnDesktop, mobile: gnMobile, href: localizedPath('/projects/gulfnurseries', locale), tone: 'ds-blue' },
   { desktop: attiaDesktop, mobile: attiaMobile, href: localizedPath('/projects/healing-with-attia', locale), tone: 'ds-dark' },
+  { desktop: wttDesktop, mobile: wttMobile, href: localizedPath('/projects/worldtimetally', locale), tone: 'ds-blue' },
 ];
 ---
 

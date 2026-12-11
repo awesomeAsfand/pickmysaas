@@ -1,0 +1,85 @@
+---
+title: "World Time Tally"
+seoTitle: "World Time Tally: Meeting Planner for Gulf Weekends"
+seoDescription: "Our own world clock and meeting planner: 34,269 cities, each one with its working hours and weekend days, and city pages that work without JavaScript."
+locale: en
+description: "Our own product: a world clock, time zone converter and meeting planner that shows each city's working hours, weekend days and next clock change, so a meeting time works in Riyadh as well as in London."
+url: "https://www.worldtimetally.com/"
+image: "../../../assets/projects/worldtimetally.webp"
+imageAlt: "The World Time Tally meeting planner: rows for Karachi, London, New York, Dubai and Singapore, with working hours highlighted in yellow, weekends hatched, and a selected one-hour slot outlined in red."
+gallery:
+  - src: "../../../assets/projects/worldtimetally.webp"
+    alt: "The World Time Tally meeting planner: rows for Karachi, London, New York, Dubai and Singapore, with working hours highlighted in yellow, weekends hatched, and a selected one-hour slot outlined in red."
+  - src: "../../../assets/projects/worldtimetally-city-pair.webp"
+    alt: "The London to Dubai page: \"London is 4 hours behind Dubai now; from 28 March 2027 the gap is 3 hours\", above a planner showing the four hours when both cities are at work."
+  - src: "../../../assets/projects/worldtimetally-how-it-works.webp"
+    alt: "The How it works page: a table of data sources, with the IANA time zone database for clock changes, GeoNames for 34,269 cities, and a country-by-country table of weekend days."
+icon: "clock"
+tags: ["Web App", "Time Zones", "SEO Content"]
+featured: true
+order: 3
+role: "Product, design & development"
+industry: "Time zones and meeting planning"
+markets: ["Worldwide"]
+services: ["Product design", "Web development", "SEO"]
+stack: ["Python", "Django", "Cloudflare"]
+languages: ["English"]
+updatedAt: 2026-12-12
+meta: ["Our own product", "34,269 cities", "No sign-up"]
+faqs:
+  - question: "What is World Time Tally?"
+    answer: "A free world clock, time zone converter and meeting planner at <a href=\"https://www.worldtimetally.com/\">worldtimetally.com</a>. You add up to 12 cities, and it shows the hours when everyone is at work, leaving out each city's own weekend days. It is our own product: we designed, built and run it."
+  - question: "Why does a meeting planner need to know each city's weekend?"
+    answer: "Most planners assume everyone rests on Saturday and Sunday. Saudi Arabia, Qatar, Kuwait, Bahrain and Oman rest on Friday and Saturday, while the UAE moved to Saturday and Sunday in 2022. A Friday call that looks fine from London lands on a Saudi team's weekend. World Time Tally keeps a weekend rule for each country and leaves those days out of the best times."
+  - question: "What is World Time Tally built with?"
+    answer: "Python and Django, served through Cloudflare, the same stack we build client websites on. Every city and city-pair page is rendered on the server, so its times are readable without JavaScript, by search engines and by AI assistants."
+  - question: "Can PickMySaaS build a tool or web app like this?"
+    answer: "Yes. A tool, directory or platform is quoted after a call, as one fixed price in writing. Our standard website prices are on the <a href=\"/pricing/\">pricing page</a>, and you can <a href=\"/contact/\">tell us what you have in mind</a>."
+---
+
+World Time Tally is our own product: a world clock, time zone converter and meeting planner that we designed, built and run. It shows each city's working hours, weekend days and next clock change, so a meeting time works for everyone in it, including teams in the Gulf whose weekend is not Saturday and Sunday.
+
+## Why we built it
+
+We work with clients across the six Gulf countries from outside the region, so we schedule calls across time zones every week. Most meeting planners assume every country rests on Saturday and Sunday. Many do not: Saudi Arabia, Qatar, Kuwait, Bahrain and Oman rest on Friday and Saturday, and the UAE moved to Saturday and Sunday in 2022. A planner that gets the weekend wrong suggests a Friday call that nobody in Riyadh will take.
+
+We built the planner we wanted to use, and made it public.
+
+## What we built
+
+### A meeting planner
+
+- **Up to 12 cities or time zones** in one grid, each row shaded for night, evening, working hours and weekend days
+- **Drag across the hours to pick a slot**, or type a time such as "3pm Dubai tomorrow"
+- **Best times:** the hours when the most cities are at work, with each city's own weekend left out
+- **Working hours and weekend days you can change** for any city, and a home city to read everything against
+- **Add the slot to Google, Outlook or Apple calendars**, send it by Gmail or WhatsApp, or copy a link that keeps the same list of cities
+- A keyboard-friendly grid, 12- or 24-hour times, and light and dark themes
+
+### Pages that answer one question each
+
+- **40 city pages**, such as the time in Dubai: the time zone, whether it uses daylight saving, the clock changes in the next 12 months, sunrise and sunset, the weekend, and the hours it shares with London, New York, Singapore, Tokyo and Sydney
+- **27 city-pair pages**, such as London to Dubai, with the gap now and the date it next changes
+- **15 time zone converters**, such as EST to IST. Abbreviations that mean more than one zone are spelled out: IST can be India, Ireland or Israel
+- Search across **34,269 cities**
+
+### Sources you can check
+
+Every time comes from the IANA time zone database, the same rules phones and computers use, and city names from GeoNames. Weekend days come from a table with a rule for 252 countries and 5 regions; the How it works page says which rules are checked against a cited source and which are marked for review.
+
+## How it's built
+
+World Time Tally is built on Python and Django and served through Cloudflare, the same stack we use for client websites. City, city-pair and converter pages are rendered on the server: their times and overlaps are written out in the page, so they read without JavaScript, by search engines and by AI assistants. The interactive planner is added on top for people who use it. Each page carries structured data, and its questions and answers are marked up for search.
+
+## Results
+
+- **89 pages** in the sitemap: 40 cities, 27 city pairs, 15 converters and 7 others (December 2026)
+- **34,269 cities** searchable, from GeoNames
+- **Weekend rules for 252 countries** and 5 regions
+- Free to use, with no sign-up
+
+## What it shows about our work
+
+The same habits we bring to client websites: one page for each thing people search for, facts with their sources, pages that work before any script loads, and an honest note of what is not checked yet.
+
+Want a tool, directory or web app for your business? [See how we work](/services/) or [tell us what you have in mind](/contact/).
