@@ -154,9 +154,9 @@
     "galleryNextImage": "Next image",
     "galleryPreviousImage": "Previous image",
     "metaTitle": "Projects: Websites We've Designed and Built",
-    "metaDescription": "Client work by PickMySaaS: a custom directory website listing 3,000+ nurseries across the six Gulf countries, and a therapist website with WhatsApp booking.",
+    "metaDescription": "Work by PickMySaaS: a directory of 3,000+ nurseries across the six Gulf countries, a therapist website with WhatsApp booking, and our own meeting planner.",
     "heroBadge": "Selected work",
-    "heroDescription": "Two client websites, with what they achieved: a custom directory website for the Gulf and a therapist website with WhatsApp booking.",
+    "heroDescription": "Two client websites and one of our own products, with what they achieved: a custom directory website for the Gulf, a therapist website with WhatsApp booking, and a meeting planner that knows Gulf weekends.",
     "allProjects": "All projects",
     "pageMetaTitle": "Projects — Page {page}",
     "pageMetaDescription": "Page {page} of {total}: websites, platforms and tools designed and built by PickMySaaS.",
@@ -1643,8 +1643,8 @@
     },
     "work": {
       "label": "Selected work",
-      "title": "Real clients. Real numbers.",
-      "lead": "Two projects we built for clients, with what they achieved.",
+      "title": "Real projects. Real numbers.",
+      "lead": "Two projects we built for clients and one of our own, with what they achieved.",
       "more": "Read the case study",
       "all": "All projects",
       "items": [
@@ -1681,6 +1681,17 @@
             "Booking through WhatsApp",
             "4 countries served",
             "A blog that answers clients' questions"
+          ]
+        },
+        {
+          "name": "World Time Tally",
+          "kind": "Our own product",
+          "summary": "A world clock and meeting planner that knows each city's working hours and weekend, so a Friday call doesn't land on a Saudi team's day off. Built on Django.",
+          "alt": "The World Time Tally meeting planner, with working hours highlighted across five cities.",
+          "points": [
+            "34,269 cities",
+            "Weekend rules for 252 countries",
+            "City pages that work without JavaScript"
           ]
         }
       ]
